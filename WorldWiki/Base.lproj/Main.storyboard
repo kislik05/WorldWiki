@@ -16,27 +16,28 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="1Fl-4O-h3d">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="80" estimatedRowHeight="80" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="1Fl-4O-h3d">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="CountryCell" id="ZF3-oz-mq7" customClass="CountryTableViewCell" customModule="WorldWiki" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="393" height="60"/>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="CountryCell" rowHeight="80" id="ZF3-oz-mq7" customClass="CountryTableViewCell" customModule="WorldWiki" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="80"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZF3-oz-mq7" id="eaZ-kl-Tdt">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="80"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rCY-4d-HwE">
-                                                    <rect key="frame" x="16" y="8" width="361" height="44"/>
+                                                    <rect key="frame" x="16" y="8" width="361" height="64"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🇰🇿" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ydA-Yf-QUH">
-                                                            <rect key="frame" x="0.0" y="0.6666666666666643" width="41" height="43"/>
+                                                            <rect key="frame" x="0.0" y="10.666666666666668" width="41" height="43"/>
                                                             <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="36"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="yed-il-Fnr">
-                                                            <rect key="frame" x="53" y="2" width="308" height="40"/>
+                                                            <rect key="frame" x="53" y="12" width="308" height="40"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Kazakhstan" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SQx-e6-1Xs">
                                                                     <rect key="frame" x="0.0" y="0.0" width="88.333333333333329" height="20.333333333333332"/>
@@ -45,7 +46,7 @@
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Asia · Astana" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="axi-ru-edF">
-                                                                    <rect key="frame" x="0.0" y="24.333333333333339" width="78.333333333333329" height="15.666666666666668"/>
+                                                                    <rect key="frame" x="0.0" y="24.333333333333332" width="78.333333333333329" height="15.666666666666668"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                                     <color key="textColor" systemColor="secondaryLabelColor"/>
                                                                     <nil key="highlightedColor"/>
@@ -75,15 +76,18 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="1Fl-4O-h3d" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="0JJ-Ry-i0N"/>
-                            <constraint firstItem="1Fl-4O-h3d" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="Uad-iW-2Jw"/>
-                            <constraint firstAttribute="bottom" secondItem="1Fl-4O-h3d" secondAttribute="bottom" id="jrT-LZ-MYT"/>
+                            <constraint firstItem="1Fl-4O-h3d" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="Uad-iW-2Jw"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="1Fl-4O-h3d" secondAttribute="bottom" id="jrT-LZ-MYT"/>
                             <constraint firstItem="1Fl-4O-h3d" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="jwt-bt-h8A"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="tableView" destination="1Fl-4O-h3d" id="tBV-9x-w2Q"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="138.1679389312977" y="130.98591549295776"/>
+            <point key="canvasLocation" x="74" y="103"/>
         </scene>
     </scenes>
     <resources>
