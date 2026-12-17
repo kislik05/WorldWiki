@@ -1,10 +1,3 @@
-//
-//  ViewController.swift
-//  WorldWiki
-//
-//  Created by Тимофей Кислов on 17.12.2026.
-//
-
 import UIKit
 
 class ViewController: UIViewController {
@@ -30,4 +23,3 @@ class ViewController: UIViewController {
         }
     }
 }
-
