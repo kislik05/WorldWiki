@@ -20,6 +20,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         tableView.dataSource = self
+        tableView.delegate = self
         searchBar.delegate = self
 
         loadCountries()
@@ -140,5 +141,32 @@ extension ViewController: UISearchBarDelegate {
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         searchBar.resignFirstResponder()
+    }
+}
+
+// MARK: - UITableViewDelegate
+
+extension ViewController: UITableViewDelegate {
+
+    func tableView(
+        _ tableView: UITableView,
+        didSelectRowAt indexPath: IndexPath
+    ) {
+        let selectedCountry = filteredCountries[indexPath.row]
+
+        guard let detailVC = storyboard?.instantiateViewController(
+            withIdentifier: "CountryDetailViewController"
+        ) as? DetailViewController else {
+            return
+        }
+
+        detailVC.country = selectedCountry
+
+        navigationController?.pushViewController(
+            detailVC,
+            animated: true
+        )
+
+        tableView.deselectRow(at: indexPath, animated: true)
     }
 }
