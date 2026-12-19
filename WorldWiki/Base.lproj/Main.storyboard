@@ -112,7 +112,13 @@
                             <constraint firstItem="xZf-gQ-0M6" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="yM9-q3-d5P"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Countries" id="nav-item-01"/>
+                    <navigationItem key="navigationItem" title="Countries" id="nav-item-01">
+                        <barButtonItem key="rightBarButtonItem" title="Filter" id="flt-btn-01">
+                            <connections>
+                                <action selector="filterButtonTapped:" destination="BYZ-38-t0r" id="flt-act-01"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="activityIndicator" destination="xZf-gQ-0M6" id="Q9m-K4-n2P"/>
                         <outlet property="searchBar" destination="VLt-tO-vc2" id="LRB-ei-Kjz"/>
@@ -207,6 +213,81 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Det-Resp-01" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="890" y="103"/>
+        </scene>
+        <!--Filter View Controller-->
+        <scene sceneID="flt-scene-01">
+            <objects>
+                <viewController storyboardIdentifier="FilterViewController" id="Flt-VC-01" customClass="FilterViewController" customModule="WorldWiki" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Flt-View-01">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Stack-01">
+                                <rect key="frame" x="20" y="142" width="353" height="381.33333333333331"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select region" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Lbl-Reg">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Picker-01">
+                                        <rect key="frame" x="0.0" y="36.333333333333343" width="353" height="160"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="160" id="Flt-Picker-H"/>
+                                        </constraints>
+                                    </pickerView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sort countries" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Lbl-Sort">
+                                        <rect key="frame" x="0.0" y="212.33333333333331" width="353" height="20.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Seg-01">
+                                        <rect key="frame" x="0.0" y="248.66666666666669" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Name A-Z"/>
+                                            <segment title="Population"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Btn-Apply">
+                                        <rect key="frame" x="0.0" y="296.66666666666669" width="353" height="34.333333333333314"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <inset key="contentEdgeInsets" minX="16" minY="7" maxX="16" maxY="7"/>
+                                        <state key="normal" title="Apply"/>
+                                        <connections>
+                                            <action selector="applyButtonTapped:" destination="Flt-VC-01" eventType="touchUpInside" id="Flt-Act-Apply"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Btn-Cancel">
+                                        <rect key="frame" x="0.0" y="347" width="353" height="34.333333333333314"/>
+                                        <inset key="contentEdgeInsets" minX="16" minY="7" maxX="16" maxY="7"/>
+                                        <state key="normal" title="Cancel">
+                                            <color key="titleColor" systemColor="secondaryLabelColor"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="cancelButtonTapped:" destination="Flt-VC-01" eventType="touchUpInside" id="Flt-Act-Cancel"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Flt-Safe-01"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Flt-Stack-01" firstAttribute="top" secondItem="Flt-Safe-01" secondAttribute="top" constant="24" id="Flt-C-Top"/>
+                            <constraint firstItem="Flt-Safe-01" firstAttribute="trailing" secondItem="Flt-Stack-01" secondAttribute="trailing" constant="20" id="Flt-C-Tr"/>
+                            <constraint firstItem="Flt-Stack-01" firstAttribute="leading" secondItem="Flt-Safe-01" secondAttribute="leading" constant="20" id="Flt-C-Ld"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="regionPicker" destination="Flt-Picker-01" id="Flt-Out-Picker"/>
+                        <outlet property="sortControl" destination="Flt-Seg-01" id="Flt-Out-Seg"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Flt-Resp-01" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="890" y="820"/>
         </scene>
     </scenes>
     <resources>

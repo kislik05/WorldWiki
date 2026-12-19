@@ -1,4 +1,5 @@
 import UIKit
+import Toast
 
 class ViewController: UIViewController {
 
@@ -13,6 +14,8 @@ class ViewController: UIViewController {
     private let countryService = CountryService()
     private var countries: [Country] = []
     private var filteredCountries: [Country] = []
+    private var selectedRegion: String?
+    private var sortByPopulation = false
 
     // MARK: - Lifecycle
 
@@ -72,8 +75,7 @@ class ViewController: UIViewController {
 
                 case .success(let countries):
                     self.countries = countries
-                    self.filteredCountries = countries
-                    self.tableView.reloadData()
+                    self.applyFilters()
 
                     print("Countries loaded: \(countries.count)")
 
@@ -83,6 +85,58 @@ class ViewController: UIViewController {
                 }
             }
         }
+    }
+
+    // MARK: - Filter Screen
+
+    @IBAction private func filterButtonTapped(_ sender: UIBarButtonItem) {
+        guard let filterVC = storyboard?.instantiateViewController(
+            withIdentifier: "FilterViewController"
+        ) as? FilterViewController else {
+            return
+        }
+
+        filterVC.regions = Array(Set(countries.map { $0.region })).sorted()
+        filterVC.selectedRegion = selectedRegion
+        filterVC.sortByPopulation = sortByPopulation
+        filterVC.delegate = self
+
+        present(filterVC, animated: true)
+    }
+
+    // MARK: - Apply Filters
+
+    private func applyFilters() {
+        var result = countries
+
+        // Filter by region
+        if let selectedRegion = selectedRegion {
+            result = result.filter { $0.region == selectedRegion }
+        }
+
+        // Filter by search text
+        let query = searchBar.text?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        if !query.isEmpty {
+            result = result.filter { country in
+                let nameMatches = country.name.localizedCaseInsensitiveContains(query)
+                let capitalMatches = (country.capital ?? "").localizedCaseInsensitiveContains(query)
+                let regionMatches = country.region.localizedCaseInsensitiveContains(query)
+
+                return nameMatches || capitalMatches || regionMatches
+            }
+        }
+
+        // Sort results
+        if sortByPopulation {
+            result.sort { $0.population > $1.population }
+        } else {
+            result.sort { $0.name < $1.name }
+        }
+
+        filteredCountries = result
+        tableView.reloadData()
     }
 }
 
@@ -122,21 +176,7 @@ extension ViewController: UITableViewDataSource {
 extension ViewController: UISearchBarDelegate {
 
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        if query.isEmpty {
-            filteredCountries = countries
-        } else {
-            filteredCountries = countries.filter { country in
-                let nameMatches = country.name.localizedCaseInsensitiveContains(query)
-                let capitalMatches = (country.capital ?? "").localizedCaseInsensitiveContains(query)
-                let regionMatches = country.region.localizedCaseInsensitiveContains(query)
-
-                return nameMatches || capitalMatches || regionMatches
-            }
-        }
-
-        tableView.reloadData()
+        applyFilters()
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
@@ -168,5 +208,25 @@ extension ViewController: UITableViewDelegate {
         )
 
         tableView.deselectRow(at: indexPath, animated: true)
+    }
+}
+
+// MARK: - FilterViewControllerDelegate
+
+extension ViewController: FilterViewControllerDelegate {
+
+    func filterViewController(
+        _ controller: FilterViewController,
+        didApplyRegion region: String?,
+        sortByPopulation: Bool
+    ) {
+        self.selectedRegion = region
+        self.sortByPopulation = sortByPopulation
+
+        applyFilters()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            self?.view.makeToast("Filters applied")
+        }
     }
 }
