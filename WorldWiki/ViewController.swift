@@ -38,7 +38,6 @@ class ViewController: UIViewController {
 
     private func hideLoading() {
         activityIndicator.stopAnimating()
-        tableView.isHidden = false
     }
 
     // MARK: - Error State
@@ -75,6 +74,7 @@ class ViewController: UIViewController {
 
                 case .success(let countries):
                     self.countries = countries
+                    self.tableView.isHidden = false
                     self.applyFilters()
 
                     print("Countries loaded: \(countries.count)")

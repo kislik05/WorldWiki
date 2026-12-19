@@ -1,4 +1,6 @@
+
 import Foundation
+
 
 class CountryService {
 
@@ -10,10 +12,27 @@ class CountryService {
     ) {
 
         guard let url = URL(string: urlString) else {
+            let error = NSError(
+                domain: "CountryService",
+                code: 0,
+                userInfo: [
+                    NSLocalizedDescriptionKey: "Invalid API URL"
+                ]
+            )
+            completion(.failure(error))
             return
         }
 
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+        var request = URLRequest(
+            url: url,
+            cachePolicy: .reloadIgnoringLocalCacheData,
+            timeoutInterval: 15
+        )
+
+        request.httpMethod = "GET"
+
+        let task = URLSession.shared.dataTask(with: request) {
+            data, response, error in
 
             if let error = error {
                 completion(.failure(error))
@@ -22,18 +41,26 @@ class CountryService {
 
             guard let httpResponse = response as? HTTPURLResponse,
                   let data = data else {
+                let error = NSError(
+                    domain: "CountryService",
+                    code: 0,
+                    userInfo: [
+                        NSLocalizedDescriptionKey: "Invalid server response"
+                    ]
+                )
+                completion(.failure(error))
                 return
             }
 
             guard httpResponse.statusCode == 200 else {
-                let message = String(data: data, encoding: .utf8) ?? "Unknown error"
-
                 let error = NSError(
                     domain: "CountryService",
                     code: httpResponse.statusCode,
-                    userInfo: [NSLocalizedDescriptionKey: message]
+                    userInfo: [
+                        NSLocalizedDescriptionKey:
+                            "Server error: \(httpResponse.statusCode)"
+                    ]
                 )
-
                 completion(.failure(error))
                 return
             }
